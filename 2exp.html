@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🍦Assignment: 3D Design Hocco Land Innovation Lab</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script id="hocco-runtime-helpers">
+    (function () {
+      const shouldReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth <= 768;
+      window.__hoccoShouldReduceMotion = shouldReduceMotion;
+
+      if (window.gsap) {
+        if (shouldReduceMotion) {
+          const originalSet = typeof gsap.set === "function" ? gsap.set.bind(gsap) : null;
+          const stripGsapTiming = (vars = {}) => {
+            const next = { ...vars };
+            ["duration", "delay", "stagger", "ease", "overwrite", "repeat", "repeatDelay", "yoyo", "lazy", "scrollTrigger"].forEach((key) => {
+              delete next[key];
+            });
+            return next;
+          };
+          const applyImmediateState = (targets, vars = {}) => {
+            if (typeof vars.onStart === "function") {
+              vars.onStart();
+            }
+            const finalVars = stripGsapTiming(vars);
+            delete finalVars.onStart;
+            delete finalVars.onComplete;
+            if (originalSet) {
+              originalSet(targets, finalVars);
+            }
+            if (typeof vars.onComplete === "function") {
+              vars.onComplete();
+            }
+            return null;
+          };
+
+          gsap.from = (targets, vars = {}) => applyImmediateState(targets, {
+            clearProps: "transform,opacity",
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            rotate: 0,
+            ...vars,
+          });
+          gsap.fromTo = (targets, _fromVars, toVars = {}) => applyImmediateState(targets, toVars);
+          gsap.to = (targets, vars = {}) => applyImmediateState(targets, vars);
+        } else {
+          document.documentElement.classList.add("motion-ready");
+          if (gsap.globalTimeline && gsap.globalTimeline.timeScale() < 2.5) {
+            gsap.globalTimeline.timeScale(2.5);
+          }
+        }
+      }
+
+      const syncFlipState = (card, forcedState) => {
+        const inner = card.querySelector(".flip-card-inner");
+        if (!inner) {
+          return false;
+        }
+
+        const isFlipped = typeof forcedState === "boolean"
+          ? forcedState
+          : card.classList.contains("flipped") || inner.classList.contains("flipped");
+
+        card.classList.toggle("flipped", isFlipped);
+        inner.classList.toggle("flipped", isFlipped);
+        card.setAttribute("aria-pressed", String(isFlipped));
+        return isFlipped;
+      };
+
+      const toggleFlipCard = (card) => {
+        const nextState = !syncFlipState(card);
+        syncFlipState(card, nextState);
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".flip-card").forEach((card) => {
+          if (!card.hasAttribute("role")) {
+            card.setAttribute("role", "button");
+          }
+          if (!card.hasAttribute("tabindex")) {
+            card.setAttribute("tabindex", "0");
+          }
+          syncFlipState(card);
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const card = event.target.closest(".flip-card");
+        if (!card || event.target.closest("a, button, input, textarea, select, label")) {
+          return;
+        }
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        toggleFlipCard(card);
+      }, true);
+
+      document.addEventListener("keydown", (event) => {
+        const card = event.target.closest(".flip-card");
+        if (!card || (event.key !== "Enter" && event.key !== " ")) {
+          return;
+        }
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        toggleFlipCard(card);
+      }, true);
+    })();
+  </script>
+  <link rel="stylesheet" href="hocco-global.css">
+
+
+  
+
+</head>
+<body class="course-page page-2exp">
+<div class="emoji-bg">🍦</div>
+
+<div class="emoji-bg">🍨</div>
+
+<div class="emoji-bg">🍧</div>
+
+<div class="emoji-bg">🍦</div>
+
+<div class="emoji-bg">🍨</div>
+
+<div class="emoji-bg">🍧</div>
+
+<div class="emoji-bg">🍦</div>
+
+<div class="emoji-bg">🍨</div>
+
+<div class="emoji-bg">🍧</div>
+
+<div class="emoji-bg">🍦</div>
+
+<div class="emoji-bg">🍨</div>
+
+<div class="emoji-bg">🍧</div>
+
+<div class="emoji-bg">🍦</div>
+
+<div class="emoji-bg">🍨</div>
+
+<div class="emoji-bg">🍧</div>
+
+<div class="emoji-bg">🍦</div>
+
+<div class="emoji-bg">🍨</div>
+
+<div class="emoji-bg">🍧</div>
+
+<div class="emoji-bg">🍦</div>
+
+<div class="emoji-bg">🍨</div>
+<!-- Sidebar -->
+
+<div class="sidebar">
+<div class="progress-bar">
+<div class="progress-fill" id="progress-fill" style="height: 20%;">&nbsp;</div>
+</div>
+</div>
+<!-- Header -->
+
+<header>
+<div class="text-center">
+<h1 class="scoop-bounce" style="text-align: center; margin-left: 40px;">🍦Assignment: 3D Design Hocco Land Innovation Lab</h1>
+
+<p>Hocco&rsquo;s Virtual Internship &ndash; Experiential Activity</p>
+<span class="premium-badge">Hocco Internship</span></div>
+</header>
+<!-- Main Content -->
+
+<main><!-- Assignment Overview -->
+<section class="assignment-step" id="assignment-overview">
+<div class="assignment-heading">
+<h2><img decoding="async" loading="lazy" alt="Assignment Icon" class="w-8 h-8 mr-2 scoop-bounce section-icon" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Assignment Overview</h2>
+</div>
+
+<div class="assignment-content">
+<p>In this experiential activity, you&rsquo;ll design a Hocco Land Theme Park using the embedded Hocco Land Innovation Lab 3D tool below. Your task is to create a unique theme park concept inspired by Hocco&rsquo;s ice cream legacy, download a picture of your design, and export metrics to showcase its appeal. You&rsquo;ll also propose a branding idea and a community engagement plan to build excitement and trust. This assignment brings Hocco&rsquo;s bold and nostalgic brand to life in a fun, immersive way.</p>
+
+<p><strong>Format:</strong> 1&ndash;2 page document, slideshow, or short video pitch.</p>
+
+<p><strong>Deadline:</strong> End of Module 2.</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4"><img decoding="async" loading="lazy" alt="Hocco Land Image 1" class="w-full h-auto rounded-lg shadow-md object-cover" src="https://login.skillizee.io/s/articles/68a9aa52aff59c64700110e0/images/image-20250915104723-1.png" /> <img decoding="async" loading="lazy" alt="Hocco Land Image 2" class="w-full h-auto rounded-lg shadow-md object-cover" src="https://login.skillizee.io/s/articles/68c7e95ec51cc25a1640a563/images/hocco-land-1758023214666.png" /> <img decoding="async" loading="lazy" alt="Hocco Land Image 3" class="w-full h-auto rounded-lg shadow-md object-cover" src="https://login.skillizee.io/s/articles/68a9aa52aff59c64700110e0/images/image-20250915104723-2.png" /> <img decoding="async" loading="lazy" alt="Hocco Land Image 4" class="w-full h-auto rounded-lg shadow-md object-cover" src="https://login.skillizee.io/s/articles/68c7e95ec51cc25a1640a563/images/eer.jpg" /></div>
+</div>
+</section>
+<!-- Problem Statement -->
+
+<section class="assignment-step" id="assignment-problem">
+<div class="assignment-heading">
+<h2><img decoding="async" loading="lazy" alt="Problem Icon" class="w-8 h-8 mr-2 scoop-bounce section-icon" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Problem Statement</h2>
+</div>
+
+<div class="assignment-content">
+<p><strong>Problem Statement:</strong> Your challenge is to design a Hocco Land Theme Park that captures the essence of Hocco&rsquo;s ice cream legacy, integrating 8&ndash;12 attractions and 3&ndash;5 themed zones while achieving a visitor capacity of 5,000&ndash;10,000 daily.</p>
+
+<div style="position: relative; overflow: hidden; aspect-ratio: 1920/1080"><iframe allow="encrypted-media; fullscreen;" allowfullscreen="" loading="lazy" src="https://share.synthesia.io/embeds/videos/b43aad91-8f86-4bd0-b9f4-d741098018c3" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0; overflow:hidden;" title="Synthesia video player - hoccoLand-Activity-Tutorial"></iframe></div>
+</div>
+</section>
+<!-- Step-by-Step Instructions -->
+
+<section class="assignment-step" id="assignment-instructions">
+<div class="assignment-heading">
+<h2><img decoding="async" loading="lazy" alt="Instructions Icon" class="w-8 h-8 mr-2 scoop-bounce section-icon" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Step-by-Step Instructions</h2>
+</div>
+
+<div class="assignment-content">
+<div class="steps"><!-- Step 1 -->
+<article class="step-card" id="step-1">
+<div class="step-number scoop-bounce">1</div>
+
+<div>
+<h3 class="step-title"><img decoding="async" loading="lazy" alt="Step Icon" class="w-6 h-6 mr-2" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Interact with the Hocco Land Ice Cream Innovation Lab</h3>
+
+<p class="step-desc">Use the embedded Hocco Land Ice Cream Innovation Lab below to design your Hocco Land Theme Park. Explore the interface to create attractions, themed areas, and interactive elements inspired by Hocco&rsquo;s ice cream legacy.</p>
+</div>
+</article>
+<!-- Step 2 -->
+
+<article class="step-card" id="step-2">
+<div class="step-number scoop-bounce">2</div>
+
+<div>
+<h3 class="step-title"><img decoding="async" loading="lazy" alt="Step Icon" class="w-6 h-6 mr-2" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Design Hocco Land with Key Metrics</h3>
+
+<p class="step-desc">Incorporate the key metrics listed below. For example, design 8&ndash;12 attractions like a Sitaphal Splash Zone and set a visitor capacity of 5,000&ndash;10,000. Use Hocco&rsquo;s colors (navy, red) and flavors (e.g., Rajbhog, Shahi Pistachio) to theme your park.</p>
+</div>
+</article>
+<!-- Step 3 -->
+
+<article class="step-card" id="step-3">
+<div class="step-number scoop-bounce">3</div>
+
+<div>
+<h3 class="step-title"><img decoding="async" loading="lazy" alt="Step Icon" class="w-6 h-6 mr-2" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Download Picture and Metrics</h3>
+
+<p class="step-desc">Use the Flavor Forge tool to download a picture of your Hocco Land design and export metrics (e.g., visitor capacity, revenue projections). Ensure the metrics include visitor satisfaction and branding integration percentages for your submission.</p>
+</div>
+</article>
+<!-- Step 4 -->
+
+<article class="step-card" id="step-4">
+<div class="step-number scoop-bounce">4</div>
+
+<div>
+<h3 class="step-title"><img decoding="async" loading="lazy" alt="Step Icon" class="w-6 h-6 mr-2" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Develop a Branding Idea</h3>
+
+<p class="step-desc">Propose a branding concept for Hocco Land&rsquo;s launch. Examples include:</p>
+
+<ul class="list-disc pl-6 space-y-2">
+	<li><strong>Visual Identity:</strong> Use Hocco&rsquo;s red and navy palette for park signage and uniforms, with a tagline like &ldquo;Scoop the Adventure!&rdquo;</li>
+	<li><strong>Storytelling:</strong> Create a narrative around the Chona family&rsquo;s ice cream legacy, with a &ldquo;Hocco Heritage Trail&rdquo; attraction.</li>
+	<li><strong>Marketing Launch:</strong> Host a grand opening with free ice cream samples and a social media contest using #HoccoLandVibes.</li>
+</ul>
+</div>
+</article>
+<!-- Step 5 -->
+
+<article class="step-card" id="step-5">
+<div class="step-number scoop-bounce">5</div>
+
+<div>
+<h3 class="step-title"><img decoding="async" loading="lazy" alt="Step Icon" class="w-6 h-6 mr-2" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Create a Community Plan</h3>
+
+<p class="step-desc">Outline how Hocco Land can build trust and excitement with visitors:</p>
+
+<ul class="list-disc pl-6 space-y-2">
+	<li><strong>Local Engagement:</strong> Partner with schools for discounted group visits to Hocco Land&rsquo;s &ldquo;Flavor Fiesta Plaza.&rdquo;</li>
+	<li><strong>Interactive Events:</strong> Offer ice cream-making workshops led by Hocco chefs to engage families.</li>
+	<li><strong>Transparency:</strong> Share videos of Hocco Land&rsquo;s eco-friendly design (e.g., solar-powered rides) to build community trust.</li>
+</ul>
+</div>
+</article>
+<!-- Step 6 -->
+
+<article class="step-card" id="step-6">
+<div class="step-number scoop-bounce">6</div>
+
+<div>
+<h3 class="step-title"><img decoding="async" loading="lazy" alt="Step Icon" class="w-6 h-6 mr-2" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Compile Your Submission</h3>
+
+<p class="step-desc">Combine your downloaded picture, exported metrics, branding idea, and community plan into a 1&ndash;2 page document, slideshow, or short video pitch. Ensure it reflects Hocco&rsquo;s bold and nostalgic brand identity, using visuals like the scoop-bounce animation or Hocco&rsquo;s color scheme. Select your file, and after selecting the file, click on Submit.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Hocco 3D Theme Park Simulation -->
+
+<section class="assignment-step" id="assignment-simulation">
+<div class="assignment-heading">
+<h2><img decoding="async" loading="lazy" alt="Flavor Forge Icon" class="w-8 h-8 mr-2 scoop-bounce section-icon" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Hocco 3D Theme Park Simulation</h2>
+</div>
+
+<div class="assignment-content">
+<p>Use the embedded Hocco Land Ice Cream Innovation Lab to design your Hocco Land Theme Park and download your picture and metrics.</p>
+
+        <div class="relative w-full">
+          <iframe 
+            loading="lazy" 
+            allow="clipboard-write" 
+            allowfullscreen="" 
+            class="flavor-forge-iframe w-full h-[850px] rounded-lg shadow-md" 
+            src="https://hocco-land-theme-park.vercel.app/" 
+            title="Hocco Flavor Forge"
+            id="flavor-forge-frame">
+          </iframe>
+        </div>
+        <div class="flex justify-center mt-4">
+          <button onclick="goFullscreen(document.getElementById('flavor-forge-frame'))" class="bg-hocco-navy text-white px-6 py-3 rounded-xl hover:bg-hocco-red transition-all transform hover:scale-105 shadow-lg flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+            Fullscreen Lab
+          </button>
+        </div>
+</div>
+</section>
+<!-- Benefits of the Hocco Theme Park Design -->
+
+<section class="assignment-step" id="assignment-benefits">
+<div class="assignment-heading">
+<h2><img decoding="async" loading="lazy" alt="Benefits Icon" class="w-8 h-8 mr-2 scoop-bounce section-icon" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Benefits of the Hocco Theme Park Design</h2>
+</div>
+
+<div class="assignment-content">
+<p>Using the Hocco Land Ice Cream Innovation Lab tool to design Hocco Land Theme Park offers key advantages:</p>
+
+<ul>
+	<li><strong>Creative Visualization:</strong> Allows students to design a visually stunning theme park that reflects Hocco&rsquo;s vibrant brand identity.</li>
+	<li><strong>Customer Appeal Analysis:</strong> Generates metrics like visitor capacity and attraction popularity to predict the park&rsquo;s market fit.</li>
+	<li><strong>Brand Alignment:</strong> Ensures the park embodies Hocco&rsquo;s legacy (e.g., Rajbhog-themed rides, Sitaphal-inspired decor) for a cohesive experience.</li>
+	<li><strong>Engagement Planning:</strong> Helps craft community-focused events, like ice cream tasting zones, to build excitement and trust.</li>
+	<li><strong>Strategic Decision-Making:</strong> Provides downloadable metrics to justify design choices, aiding in pitching to stakeholders.</li>
+</ul>
+
+<p>By using Flavor Forge, students can create an immersive Hocco Land that captivates visitors and strengthens brand loyalty.</p>
+</div>
+</section>
+<!-- Key Metrics for the Hocco Land Theme Park -->
+
+<section class="assignment-step" id="assignment-metrics">
+<div class="assignment-heading">
+<h2><img decoding="async" loading="lazy" alt="Metrics Icon" class="w-8 h-8 mr-2 scoop-bounce section-icon" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/group.svg" /> Key Metrics for the Hocco Land Theme Park</h2>
+</div>
+
+<div class="assignment-content">
+<p>Focus on the following metrics when designing Hocco Land Theme Park with the Hocco Land Ice Cream Innovation Lab:</p>
+
+<ul>
+	<li><strong>Visitor Capacity:</strong> Aim for 5,000&ndash;10,000 daily visitors to balance scale and guest experience, inspired by medium-sized theme parks.</li>
+	<li><strong>Attraction Count:</strong> Include 8&ndash;12 attractions, such as a Rajbhog Roller Coaster or Shahi Pistachio Water Slide, to reflect Hocco&rsquo;s flavors.</li>
+	<li><strong>Themed Areas:</strong> Design 3&ndash;5 zones (e.g., &ldquo;Chona Legacy Land,&rdquo; &ldquo;Flavor Fiesta Plaza&rdquo;) to enhance immersion and storytelling.</li>
+	<li><strong>Revenue Streams:</strong> Plan for ticket sales ($20&ndash;$50 per person), food stalls ($5,000&ndash;$10,000 daily revenue), and merchandise ($2,000&ndash;$5,000 daily).</li>
+	<li><strong>Engagement Metrics:</strong> Target 70&ndash;80% visitor satisfaction for attractions and 50&ndash;60% repeat visit intent based on interactive elements like ice cream workshops.</li>
+	<li><strong>Branding Integration:</strong> Ensure 80&ndash;100% of attractions use Hocco&rsquo;s colors (navy, red) and flavor-inspired designs for brand consistency.</li>
+</ul>
+
+<p>Download these metrics from the Flavor Forge tool to include in your submission, showcasing Hocco Land&rsquo;s potential success.</p>
+</div>
+</section>
+<!-- Progress Tracker -->
+
+<section class="assignment-step progress-tracker" id="assignment-progress">
+<div class="assignment-heading">
+<h2><img decoding="async" loading="lazy" alt="Progress Icon" class="w-8 h-8 mr-2 scoop-bounce section-icon" onerror="this.src='https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/about-3.svg'" src="https://www.hocco.in/wp-content/themes/hocco/assets/images/illustration/h5.svg" /> Your Progress</h2>
+</div>
+
+<div class="assignment-content">
+<p id="progressTracker">20% Complete (Keep going!)</p>
+
+<div class="progress-bar" id="progressBar" style="width: 20%;">&nbsp;</div>
+</div>
+</section>
+</main>
+<!-- Back to Top Button -->
+
+<button aria-label="Scroll to top" id="back-to-top" onclick="scrollToTop()">&uarr;</button>
+<!-- Footer -->
+<!-- Notes Button -->
+
+<button class="fixed bottom-6 left-6 w-14 h-14 rounded-full bg-white
+         flex items-center justify-center
+         shadow-[0_0_20px_rgba(250,204,21,0.65)]
+         hover:shadow-[0_0_30px_rgba(250,204,21,0.9)]" id="notesBtn">📝</button>
+<!-- Notes Panel -->
+
+<div class="hidden fixed bottom-24 left-6 w-80 bg-slate-800 text-white
+         rounded-xl shadow-xl p-4" id="notesPanel"><textarea class="w-full h-32 p-2 bg-slate-700 rounded resize-none" id="notesArea" style="color: white !important;" placeholder="Write your notes here..."></textarea></div>
+    <script>
+        // Progress Bar Logic
+        let progress = 20;
+        function updateProgress() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 80 : 0;
+            const totalProgress = Math.min(100, 20 + scrollPercent);
+            const progressFill = document.getElementById("progress-fill");
+            const progressTracker = document.getElementById("progressTracker");
+            const progressBar = document.getElementById("progressBar");
+            if(progressFill) {
+                progressFill.style.width = "100%";
+                progressFill.style.height = totalProgress + "%";
+            }
+            if(progressBar) progressBar.style.width = totalProgress + "%";
+            if(progressTracker) progressTracker.textContent = `${Math.round(totalProgress)}% Complete (Keep going!)`;
+            progress = totalProgress;
+        }
+
+        // Fullscreen Functionality
+        function goFullscreen(element) {
+            if (element.requestFullscreen) {
+                element.requestFullscreen();
+            } else if (element.mozRequestFullScreen) {
+                element.mozRequestFullScreen();
+            } else if (element.webkitRequestFullscreen) {
+                element.webkitRequestFullscreen();
+            } else if (element.msRequestFullscreen) {
+                element.msRequestFullscreen();
+            }
+        }
+
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.fromTo("header", { y: -100, opacity: 0 }, { duration: 1, y: 0, opacity: 1, ease: "power2.out" });
+            gsap.fromTo(".assignment-step", { opacity: 0, y: 50 }, { duration: 1, opacity: 1, y: 0, stagger: 0.2, delay: 0.5 });
+            gsap.fromTo(".scoop-bounce", { opacity: 0, scale: 0.8 }, { duration: 1, opacity: 1, scale: 1, stagger: 0.2, delay: 1 });
+            updateProgress();
+        });
+
+        // Scroll-based Progress
+        window.addEventListener("scroll", updateProgress);
+
+        // Scroll-based Visibility
+        const assignments = document.querySelectorAll(".assignment-step");
+        window.addEventListener("scroll", () => {
+            assignments.forEach(assignment => {
+                const rect = assignment.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 50) {
+                    assignment.classList.add("visible");
+                }
+            });
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById("back-to-top");
+        window.addEventListener("scroll", () => {
+            if(backToTop) backToTop.style.display = window.scrollY > 300 ? "block" : "none";
+        });
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+<script src="zoom-script.js"></script>
+</body>
+</html>
